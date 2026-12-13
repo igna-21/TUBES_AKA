@@ -333,7 +333,7 @@ function parseDatasetCsv(teksCsv) {
 }
 
 /* ============================================================================
-   ALGORITMA QUICK SORT (INTI PENILAIAN: PARTISI LOMUTO IDENTIK)
+   ALGORITMA QUICK SORT (PARTISI LOMUTO IDENTIK)
    ============================================================================ */
 
 /**
@@ -389,12 +389,10 @@ function partisi(daftar, rendah, tinggi) {
  * @param {number} tinggi
  */
 function urutkanRekursif(daftar, rendah, tinggi) {
-  // Kondisi berhenti: jika rentang memiliki 0 atau 1 elemen (rendah >= tinggi), hentikan rekursi
-  if (rendah < tinggi) {
-    // Partisi rentang dan dapatkan posisi akhir pivot
+  if (rendah >= tinggi) {
+    return;
+  } else {
     const indeksPivot = partisi(daftar, rendah, tinggi);
-
-    // Pembagian rentang: urutkan sub-rentang kiri lalu sub-rentang kanan secara rekursif murni
     urutkanRekursif(daftar, rendah, indeksPivot - 1);
     urutkanRekursif(daftar, indeksPivot + 1, tinggi);
   }
