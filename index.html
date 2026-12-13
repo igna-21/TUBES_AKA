@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perbandingan Quick Sort Iteratif vs Rekursif pada Pengurutan Sekuens DNA</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Muat Chart.js lokal jika tersedia; fallback ke CDN ditangani oleh script.js -->
+  <script src="chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-tema="gelap">
+  <div class="wadah-utama">
+    <!-- Kepala halaman: judul, subjudul mata kuliah, dan tombol mode gelap/terang -->
+    <header class="kepala-halaman kartu">
+      <div class="kepala-teks">
+        <h1>Perbandingan Quick Sort Antara Iteratif dan Rekursif</h1>
+        <p class="subjudul">
+          Mata Kuliah: Analisis Kompleksitas Algoritma (Semester Ganjil 2026/2027) &bull;<br>
+          Topik: Quick Sort (Rata-rata O(n log n), Kasus Terburuk O(n&sup2;)) &bull;<br>
+          Implementasikan Quick Sort versi iteratif (menggunakan stack eksplisit) dan rekursif 
+          untuk mengurutkan data sekuens DNA/protein berdasarkan panjang sekuens, 
+          termasuk pengujian skenario data yang sudah/hampir terurut secara accending.
+        </p>
+      </div>
+      <div class="kepala-aksi">
+        <button type="button" id="tombolTema" class="tombol tombol-sekunder" aria-label="Ganti mode tampilan gelap atau terang">
+          Mode Terang
+        </button>
+      </div>
+    </header>
+
+    <!-- Panel kontrol pengujian -->
+    <section class="kartu panel-kontrol" aria-labelledby="judulKontrol">
+      <h2 id="judulKontrol">Pengaturan Pengujian</h2>
+
+      <div class="kisi-kontrol">
+        <!-- Pilihan algoritma -->
+        <fieldset class="grup-kontrol">
+          <legend>Pilihan Algoritma</legend>
+          <div class="daftar-radio">
+            <label class="pilihan-radio">
+              <input type="radio" name="algoritma" value="iteratif" />
+              <span>Iteratif (Stack Eksplisit)</span>
+            </label>
+            <label class="pilihan-radio">
+              <input type="radio" name="algoritma" value="rekursif" />
+              <span>Rekursif</span>
+            </label>
+            <label class="pilihan-radio">
+              <input type="radio" name="algoritma" value="keduanya" checked />
+              <span>Bandingkan keduanya</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Pilihan skenario data (dinonaktifkan sementara, memakai Acak) -->
+        <div class="grup-kontrol">
+          <label for="pilihSkenario" class="label-grup">Skenario Data</label>
+          <select id="pilihSkenario" class="kontrol-input" disabled>
+            <option value="acak" selected>1. Acak (Rata-rata, ekspektasi O(n log n))</option>
+            <option value="terurut">2. Sudah terurut naik (Kasus terburuk O(n&sup2;))</option>
+            <option value="hampir_terurut">3. Hampir terurut (~5% ditukar acak)</option>
+            <option value="terbalik">4. Terurut terbalik / descending (Kasus terburuk)</option>
+            <option value="banyak_kembar">5. Banyak nilai kembar (20 panjang terpopuler)</option>
+            <option value="semua">Semua skenario (jalankan ke-5 skenario)</option>
+          </select>
+          <small class="teks-redup">
+            Untuk sementara dikunci pada skenario Acak. Kedua versi memakai partisi Lomuto dengan pivot elemen terakhir.
+          </small>
+        </div>
+      </div>
+
+      <!-- Pengaturan ukuran input dan kelipatan deret -->
+      <div class="grup-kontrol bagian-ukuran">
+        <div class="baris-label-ukuran">
+          <span class="label-grup">Ukuran Input Maksimum (n)</span>
+          <div class="grup-preset" role="group" aria-label="Pilih ukuran input maksimum">
+            <button type="button" class="tombol tombol-sekunder tombol-kecil tombol-ukuran" data-ukuran="10">10</button>
+            <button type="button" class="tombol tombol-sekunder tombol-kecil tombol-ukuran" data-ukuran="100">100</button>
+            <button type="button" class="tombol tombol-sekunder tombol-kecil tombol-ukuran tombol-aktif" data-ukuran="1000">1.000</button>
+            <button type="button" class="tombol tombol-sekunder tombol-kecil tombol-ukuran" data-ukuran="3000">3.000</button>
+          </div>
+        </div>
+
+        <div class="baris-label-ukuran">
+          <span class="label-grup">Kelipatan Deret</span>
+          <div class="grup-preset" role="group" aria-label="Pilih kelipatan deret ukuran input">
+            <button type="button" class="tombol tombol-sekunder tombol-kecil tombol-kelipatan tombol-aktif" data-kelipatan="2">&times;2</button>
+            <button type="button" class="tombol tombol-sekunder tombol-kecil tombol-kelipatan" data-kelipatan="5">&times;5</button>
+            <button type="button" class="tombol tombol-sekunder tombol-kecil tombol-kelipatan" data-kelipatan="10">&times;10</button>
+          </div>
+        </div>
+
+        <div id="teksUkuranAktif" class="teks-ukuran-aktif">
+          Ukuran aktif (&times;2 hingga 1.000): 2, 4, 8, 16, 32, 64, 128, 256, 512, 1.000
+        </div>
+        <div id="infoSamplingUlang" class="pesan-info-kecil tersembunyi"></div>
+      </div>
+
+      <!-- Indikator progres eksekusi otomatis -->
+      <div class="baris-eksekusi">
+        <div class="wadah-progres" id="wadahProgres">
+          <div class="teks-progres" id="teksProgres">Memuat dataset dan menjalankan pengujian...</div>
+          <div class="rel-progres" aria-hidden="true">
+            <div class="isi-progres" id="isiProgres"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Area hasil pengujian (tabel dan grafik per skenario) -->
+    <main id="areaHasil" class="area-hasil" aria-live="polite">
+      <section class="kartu keadaan-kosong">
+        <p>Memuat dataset dan menjalankan pengujian otomatis...</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
