@@ -57,7 +57,7 @@
         <!-- Pilihan skenario data (dinonaktifkan sementara, memakai Acak) -->
         <div class="grup-kontrol">
           <label for="pilihSkenario" class="label-grup">Skenario Data</label>
-          <select id="pilihSkenario" class="kontrol-input" disabled>
+          <select id="pilihSkenario" class="kontrol-input">
             <option value="acak" selected>1. Acak (Rata-rata, ekspektasi O(n log n))</option>
             <option value="terurut">2. Sudah terurut naik (Kasus terburuk O(n&sup2;))</option>
             <option value="hampir_terurut">3. Hampir terurut (~5% ditukar acak)</option>
@@ -66,7 +66,7 @@
             <option value="semua">Semua skenario (jalankan ke-5 skenario)</option>
           </select>
           <small class="teks-redup">
-            Untuk sementara dikunci pada skenario Acak. Kedua versi memakai partisi Lomuto dengan pivot elemen terakhir.
+            Pilih skenario data pengujian Quick Sort.
           </small>
         </div>
       </div>
