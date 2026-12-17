@@ -391,15 +391,6 @@ function urutkanRekursif(daftar, rendah, tinggi) {
 /**
  * Quick Sort versi ITERATIF dengan stack eksplisit untuk mengurutkan objek sekuens DNA ascending berdasarkan `panjang`.
  *
- * Kompleksitas Waktu:
- * - Kasus terbaik  : O(n log n) — partisi membagi rentang menjadi dua bagian seimbang.
- * - Kasus rata-rata: O(n log n) — ukuran rata-rata sub-rentang menyusut logaritmik.
- * - Kasus terburuk : O(n^2)     — pada data terurut/terbalik, pivot elemen terakhir selalu menyisakan
- *                                 sub-rentang berukuran (n - 1).
- *
- * Kompleksitas Ruang:
- * - Ukuran stack eksplisit: O(log n) pada kasus rata-rata, dan dapat tumbuh hingga O(n) pada kasus terburuk.
- *
  * @param {Array<{id: number, panjang: number, seq: string}>} daftar
  * @param {number} rendah
  * @param {number} tinggi
