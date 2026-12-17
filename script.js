@@ -338,7 +338,6 @@ function parseDatasetCsv(teksCsv) {
 
 /**
  * Fungsi partisi skema Lomuto dengan pivot = elemen TERAKHIR pada rentang [rendah, tinggi].
- * Digunakan bersama oleh versi rekursif dan iteratif agar satu-satunya perbedaan
  * hanyalah mekanisme kontrol alur (call stack vs stack eksplisit).
  *
  * @param {Array<{id: number, panjang: number, seq: string}>} daftar - Array objek sekuens DNA.
@@ -374,15 +373,6 @@ function partisi(daftar, rendah, tinggi) {
 
 /**
  * Quick Sort versi REKURSIF murni untuk mengurutkan objek sekuens DNA ascending berdasarkan `panjang`.
- *
- * Kompleksitas Waktu:
- * - Kasus terbaik  : O(n log n) — pivot selalu membagi rentang secara seimbang.
- * - Kasus rata-rata: O(n log n) — pembagian rentang relatif seimbang secara ekspektasi.
- * - Kasus terburuk : O(n^2)     — terjadi saat data terurut/terbalik karena pivot elemen terakhir
- *                                 selalu menghasilkan sub-rentang (n - 1) dan 0 elemen.
- *
- * Kompleksitas Ruang:
- * - Kedalaman call stack: O(log n) pada kasus rata-rata/terbaik, O(n) pada kasus terburuk.
  *
  * @param {Array<{id: number, panjang: number, seq: string}>} daftar
  * @param {number} rendah
