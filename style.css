@@ -1,7 +1,4 @@
-/* ============================================================================
-   Gaya Aplikasi Perbandingan Quick Sort Iteratif vs Rekursif (Sekuens DNA)
-   Mendukung mode gelap (bawaan) dan mode terang menggunakan CSS variables.
-   ============================================================================ */
+
 
 :root,
 [data-tema="gelap"] {
